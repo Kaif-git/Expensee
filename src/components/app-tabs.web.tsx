@@ -6,12 +6,11 @@ import {
   TabTriggerSlotProps,
   TabListProps,
 } from 'expo-router/ui';
-import { Pressable, View, StyleSheet } from 'react-native';
+import { Pressable, Text, View, StyleSheet } from 'react-native';
 
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 
-import { ThemedText } from './themed-text';
-import { ThemedView } from './themed-view';
+import { useFinance } from '@/lib/finance';
 
 export default function AppTabs() {
   return (
@@ -25,6 +24,9 @@ export default function AppTabs() {
           <TabTrigger name="explore" href="/explore" asChild>
             <TabButton>Insights</TabButton>
           </TabTrigger>
+          <TabTrigger name="settings" href="/settings" asChild>
+            <TabButton>Settings</TabButton>
+          </TabTrigger>
         </CustomTabList>
       </TabList>
     </Tabs>
@@ -32,30 +34,24 @@ export default function AppTabs() {
 }
 
 export function TabButton({ children, isFocused, ref: _ref, ...props }: TabTriggerSlotProps) {
+  const { accent } = useFinance();
   return (
     <Pressable {...props} style={({ pressed }) => pressed && styles.pressed}>
-      <ThemedView
-        type="backgroundElement"
-        style={[styles.tabButtonView, isFocused && styles.tabButtonSelected]}>
-        <ThemedText type="smallBold" themeColor="text">
-          {children}
-        </ThemedText>
-      </ThemedView>
+      <View style={[styles.tabButtonView, isFocused && { backgroundColor: accent.pop }]}>
+        <Text style={styles.tabButtonText}>{children}</Text>
+      </View>
     </Pressable>
   );
 }
 
 export function CustomTabList(props: TabListProps) {
+  const { accent } = useFinance();
   return (
     <View {...props} style={styles.tabListContainer}>
-      <ThemedView type="backgroundElement" style={styles.innerContainer}>
-        <ThemedText type="smallBold" style={styles.brandText}>
-          Expense tracker
-        </ThemedText>
-
+      <View style={[styles.innerContainer, { backgroundColor: accent.bg }]}>
+        <Text style={styles.brandText}>Expense tracker</Text>
         {props.children}
-
-      </ThemedView>
+      </View>
     </View>
   );
 }
@@ -76,7 +72,6 @@ const styles = StyleSheet.create({
     borderRadius: 3,
     borderWidth: 2,
     borderColor: '#111111',
-    backgroundColor: '#FFF4D2',
     flexDirection: 'row',
     alignItems: 'center',
     flexGrow: 1,
@@ -85,6 +80,9 @@ const styles = StyleSheet.create({
   },
   brandText: {
     marginRight: 'auto',
+    color: '#111111',
+    fontWeight: '900',
+    fontSize: 12,
   },
   pressed: {
     opacity: 0.7,
@@ -97,7 +95,9 @@ const styles = StyleSheet.create({
     borderColor: '#111111',
     backgroundColor: '#FFFFFF',
   },
-  tabButtonSelected: {
-    backgroundColor: '#FF4D79',
+  tabButtonText: {
+    color: '#111111',
+    fontWeight: '900',
+    fontSize: 12,
   },
 });

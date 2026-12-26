@@ -29,10 +29,9 @@ export function AnimatedPressable({ haptic = 'light', onPressIn, onPressOut, sty
     onPressOut?.(event);
   };
 
-  const mergedStyle: PressableProps['style'] = (state) => [
-    typeof style === 'function' ? style(state) : style as StyleProp<ViewStyle>,
-    motionStyle as unknown as StyleProp<ViewStyle>,
-  ];
+  // A plain array keeps static styles intact on web; function-style props are
+  // dropped by the animated component wrapper. Press feedback is the scale animation.
+  const mergedStyle: StyleProp<ViewStyle> = [style as StyleProp<ViewStyle>, motionStyle as StyleProp<ViewStyle>];
 
   return <AnimatedPressableBase {...props} onPressIn={pressIn} onPressOut={pressOut} style={mergedStyle} />;
 }

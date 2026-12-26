@@ -1,6 +1,27 @@
-# Welcome to your Expo app 👋
+# Expensee
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A neo-brutalist expense tracker built with Expo (iOS, Android and Web). Your data never leaves the device.
+
+## Features
+
+- **Onboarding** — first launch walks you through currency, monthly budget and accent theme (skip anytime); existing installs are not re-prompted
+- **Overview** — monthly spend, budget progress, daily average, last-7-days total, searchable expense list
+- **Quick track** — one tap logs a preset expense (coffee, lunch, ride…), with an undo toast; "Repeat last" re-logs your most recent expense for today
+- **Budget** — tap the budget row on the overview card to edit it; preset chips (€500…€2,500) in the editor, onboarding and Settings
+- **Insights** — category breakdown, top expense, biggest spending day, month-over-month delta
+- **Settings** —
+  - 36 display currencies
+  - 6 accent themes that recolor the whole app
+  - custom categories (emoji + name + color)
+  - monthly budget editor
+  - CSV export (file download on web, share sheet on mobile)
+  - clear all expenses
+- Undo toasts for quick adds and deletions, Today/Yesterday shortcuts in the expense form
+- Storage layout v2 with automatic migration from v1
+
+## Demo mode
+
+Open the web build at `/?demo=1` on a fresh install to fill it with sample data for a quick look around.
 
 ## Get started
 
@@ -25,32 +46,11 @@ In the output, you'll find options to open the app in a
 
 You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
-## Get a fresh project
-
-When you're ready, run:
+## Scripts
 
 ```bash
-npm run reset-project
+npm run web                      # start the web dev server
+npx expo lint                    # lint
+npx tsc --noEmit                 # typecheck
+npx expo export --platform web   # production web bundle into dist/
 ```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
